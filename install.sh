@@ -9137,7 +9137,7 @@ xrayRoutingCompile() (
               (if $tag=="blackhole_out" then .[0].protocol=="blackhole" else
                 .[0].protocol=="freedom" and (.[0].proxySettings==null) and
                 (.[0].streamSettings.sockopt.dialerProxy==null) and
-                ((.[0].settings.domainStrategy // "AsIs")|IN("AsIs","UseIP")) end)' \
+                ((.[0].settings.domainStrategy // "AsIs")|IN("AsIs","UseIP","ForceIPv4","ForceIPv6")) end)' \
                 "$scratch/outbound.json" >/dev/null || { xrayRoutingError "$tag: conflicting outbound"; return 1; }
         fi
     done
